@@ -282,6 +282,40 @@ export const MCP_CATALOG: readonly McpCatalogEntry[] = [
       post('fork_repository', 'fork_repository', 'Fork a repository'),
     ],
   },
+  {
+    id: 'floo',
+    title: 'Floo',
+    description:
+      'Build and run production web apps with your agent: hosting, Postgres, sign-in, scheduled jobs and storage. See your organizations and apps, read their code and logs, and create and deploy apps for you. Invites, promotions and rollbacks go out after you approve them.',
+    url: 'https://api.getfloo.com/mcp',
+    warning:
+      'Floo runs apps in production: a new app’s first deploy starts at once, and promoting a release makes it the live one.',
+    tools: [
+      read('list_orgs', 'list_orgs', 'List your organizations'),
+      read('list_apps', 'list_apps', 'List apps in an organization'),
+      read('plan_deploy', 'plan_deploy', 'Plan where an app’s code lives'),
+      read('get_app_status', 'get_app_status', 'See whether an app is live'),
+      read('list_files', 'list_files', 'List an app’s files'),
+      read('read_file', 'read_file', 'Read an app’s file'),
+      read('list_deploys', 'list_deploys', 'List an app’s deploys'),
+      read('get_deploy', 'get_deploy', 'Read a deploy'),
+      read('list_deploy_steps', 'list_deploy_steps', 'List a deploy’s steps'),
+      read('get_logs', 'get_logs', 'Read an app’s runtime logs'),
+      read('list_releases', 'list_releases', 'List an app’s releases'),
+      read('poll_github_setup', 'poll_github_setup', 'See whether GitHub setup finished'),
+      change('create_app', 'create_app', 'Create an app'),
+      change('write_files', 'write_files', 'Change an app’s code'),
+      change('set_app_source', 'set_app_source', 'Point an app at a repository'),
+      change('create_deploy', 'create_deploy', 'Start a deploy'),
+      change('set_env_var', 'set_env_var', 'Set a variable or secret'),
+      change('restart_app', 'restart_app', 'Restart an app'),
+      post('create_git_token', 'create_git_token', 'Create a git credential for an app'),
+      post('begin_github_setup', 'begin_github_setup', 'Start GitHub setup'),
+      post('invite_to_app', 'invite_to_app', 'Invite a person to an app'),
+      post('promote_app', 'promote_app', 'Make a release live'),
+      post('rollback_deploy', 'rollback_deploy', 'Roll a deploy back'),
+    ],
+  },
 ];
 
 export const mcpCatalogEntry = (id: string): McpCatalogEntry | undefined =>

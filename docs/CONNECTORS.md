@@ -1468,9 +1468,19 @@ by whoever runs Melete, and its operator is told what to set. People are also
 pointed to "GitHub for the agent's computer" under For developers, which connects the
 same account with a fine-grained token and needs nothing registered.
 
-Notion, Linear, Atlassian, Sentry and Stripe need nothing set up: each one's
+Notion, Linear, Atlassian, Sentry, Stripe and Floo need nothing set up: each one's
 authorization server offers dynamic client registration (RFC 7591), so they are
 ready wherever the browser has somewhere to come back to.
+
+#### Connecting Floo
+
+Floo (`https://api.getfloo.com/mcp`) is where an agent builds and runs
+production web apps: hosting, Postgres, sign-in for people and agents,
+scheduled jobs and storage, managed through MCP. Signing in approves an API
+key Floo names for this client; a headless setup can instead add the server
+by its address with that key as a bearer token (`FLOO_KEY`). The catalog
+names the deploy loop and the reads around it; a tool the server lists that
+the catalog does not name is never offered.
 
 A stdio MCP server never runs under the service's own identity. The stdio
 fixture above is launched only by tests; a server a person installs runs in a
